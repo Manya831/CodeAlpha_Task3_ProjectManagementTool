@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Log in — FlowBoard{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="eyebrow">WELCOME BACK</div>
+    <h1>Log in to your workspace</h1>
+    <p class="muted">Use the demo account or your own registered account.</p>
+    <form method="post">
+      <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
+      <label>Password<input type="password" name="password" required placeholder="••••••••"></label>
+      <button class="primary-btn full">Log in →</button>
+    </form>
+    <div class="demo-box"><b>Demo access</b><br>demo@codealpha.local<br>demo123</div>
+    <p class="center muted">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}FlowBoard — Project Management{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">COLLABORATE · PLAN · SHIP</div>
+    <h1>Turn ideas into <span>momentum.</span></h1>
+    <p>A modern project management workspace for teams that want clarity without the clutter.</p>
+    <div class="hero-actions">
+      <a class="primary-btn" href="{{ url_for('register') }}">Create free workspace →</a>
+      <a class="secondary-btn" href="{{ url_for('login') }}">Explore demo</a>
+    </div>
+    <div class="mini-proof"><span>●</span> Kanban boards <span>●</span> Team comments <span>●</span> Smart progress</div>
+  </div>
+  <div class="mock-window">
+    <div class="mock-head"><span>Nova Website</span><span>● Live</span></div>
+    <div class="mock-columns">
+      <div><b>To do</b><div class="mock-card">Build authentication</div><div class="mock-card">QA checklist</div></div>
+      <div><b>In progress</b><div class="mock-card hot">Design landing page</div></div>
+      <div><b>Done</b><div class="mock-card done">Project kickoff</div><div class="mock-card done">Research</div></div>
+    </div>
+  </div>
+</section>
+<section class="feature-grid">
+  <div><strong>01</strong><h3>One calm workspace</h3><p>Projects, people and tasks stay connected in one clean dashboard.</p></div>
+  <div><strong>02</strong><h3>Move work visually</h3><p>Drag cards across To Do, In Progress and Done as your team ships.</p></div>
+  <div><strong>03</strong><h3>Keep conversations close</h3><p>Comment directly on tasks so decisions never disappear in chat.</p></div>
+</section>
+{% endblock %}

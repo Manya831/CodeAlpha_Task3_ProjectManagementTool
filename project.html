@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ project['name'] }} — FlowBoard{% endblock %}
+{% block content %}
+<div class="project-header">
+  <div>
+    <a class="back" href="{{ url_for('dashboard') }}">← Workspace</a>
+    <div class="eyebrow">PROJECT BOARD</div>
+    <h1>{{ project['name'] }}</h1>
+    <p>{{ project['description'] or 'A collaborative space for your next big thing.' }}</p>
+  </div>
+  <div class="project-actions"><button class="secondary-btn" onclick="openModal('memberModal')">＋ Add member</button><button class="primary-btn" onclick="openModal('taskModal')">＋ Add task</button></div>
+</div>
+
+<div class="board" data-project="{{ project['id'] }}">
+{% for status, label in [('todo','To do'),('inprogress','In progress'),('done','Done')] %}
+  <section class="column" data-status="{{ status }}" ondragover="allowDrop(event)" ondrop="dropTask(event)">
+    <div class="column-head"><div><span class="status-dot {{ status }}"></span><b>{{ label }}</b><span class="count" id="count-{{ status }}">{{ tasks|selectattr('status','equalto',status)|list|length }}</span></div><button onclick="openTaskModalForStatus('{{ status }}')">＋</button></div>
+    <div class="cards" id="cards-{{ status }}">
+    {% for t in tasks if t['status'] == status %}
+      <article class="task-card" draggable="true" data-task="{{ t['id'] }}" ondragstart="dragStart(event)">
+        <div class="task-top"><span class="priority {{ t['priority'] }}">{{ t['priority'] }}</span>{% if t['due_date'] %}<span class="due">◷ {{ t['due_date'] }}</span>{% endif %}</div>
+        <h3>{{ t['title'] }}</h3>
+        <p>{{ t['description'] or 'No description.' }}</p>
+        <div class="task-bottom"><span class="avatar">{{ (t['assignee_name'] or 'U')[0]|upper }}</span><span class="assignee">{{ t['assignee_name'] or 'Unassigned' }}</span><button class="comment-btn" onclick="event.stopPropagation();openComments({{t['id']}}, '{{t['title']|replace("'","\\'")}}')">💬</button></div>
+      </article>
+    {% else %}
+      <div class="column-empty">Drop a task here</div>
+    {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+</div>
+
+<div class="team-strip"><span><b>Team</b></span>{% for m in members %}<span class="member-chip"><i>{{m['name'][0]|upper}}</i>{{m['name']}}</span>{% endfor %}</div>
+
+<div class="modal" id="taskModal">
+ <div class="modal-card wide"><button class="close" onclick="closeModal('taskModal')">×</button><div class="eyebrow">NEW TASK</div><h2>Give the team something to ship.</h2>
+ <form method="post" action="{{ url_for('create_task', project_id=project['id']) }}">
+   <label>Task title<input name="title" required placeholder="e.g. Create responsive homepage"></label>
+   <label>Description<textarea name="description" rows="3" placeholder="Add context, acceptance criteria, links..."></textarea></label>
+   <div class="form-grid"><label>Status<select name="status" id="taskStatus"><option value="todo">To do</option><option value="inprogress">In progress</option><option value="done">Done</option></select></label>
+   <label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label></div>
+   <div class="form-grid"><label>Assignee<select name="assignee_id"><option value="">Unassigned</option>{% for u in all_users %}<option value="{{u['id']}}">{{u['name']}}</option>{% endfor %}</select></label>
+   <label>Due date<input type="date" name="due_date"></label></div>
+   <button class="primary-btn full">Create task →</button>
+ </form></div>
+</div>
+
+<div class="modal" id="memberModal">
+ <div class="modal-card"><button class="close" onclick="closeModal('memberModal')">×</button><div class="eyebrow">TEAM</div><h2>Invite a teammate</h2>
+ <form method="post" action="{{ url_for('add_member', project_id=project['id']) }}">
+   <label>Choose user<select name="user_id" required>{% for u in all_users %}<option value="{{u['id']}}">{{u['name']}} · {{u['email']}}</option>{% endfor %}</select></label>
+   <button class="primary-btn full">Add to project</button>
+ </form></div>
+</div>
+
+<div class="modal" id="commentsModal">
+ <div class="modal-card wide"><button class="close" onclick="closeModal('commentsModal')">×</button><div class="eyebrow">TASK DISCUSSION</div><h2 id="commentsTitle">Comments</h2>
+ <div class="comments" id="commentsList"></div>
+ <form id="commentForm"><textarea id="commentBody" rows="3" placeholder="Write an update for the team..." required></textarea><button class="primary-btn full">Post comment</button></form></div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Workspace — FlowBoard{% endblock %}
+{% block content %}
+<section class="dash-head">
+  <div><div class="eyebrow">YOUR WORKSPACE</div><h1>Good to see you, {{ current_user['name'].split()[0] }}.</h1><p>What are we moving forward today?</p></div>
+  <button class="primary-btn" onclick="openModal('projectModal')">＋ New project</button>
+</section>
+<div class="stat-row">
+  <div class="stat-card"><span>Projects</span><b>{{ projects|length }}</b><small>Active workspaces</small></div>
+  <div class="stat-card"><span>Tasks</span><b>{{ projects|sum(attribute='task_count') }}</b><small>Across your projects</small></div>
+  <div class="stat-card"><span>Completed</span><b>{{ projects|sum(attribute='done_count') }}</b><small>Shipped so far</small></div>
+  <div class="stat-card accent"><span>Focus</span><b>∞</b><small>One task at a time</small></div>
+</div>
+<div class="section-title"><h2>Your projects</h2><span>{{ projects|length }} workspace{{ '' if projects|length == 1 else 's' }}</span></div>
+<div class="project-grid">
+{% for p in projects %}
+  <a class="project-card" href="{{ url_for('project', project_id=p['id']) }}">
+    <div class="project-top"><span class="project-icon">{{ p['name'][0]|upper }}</span><span class="arrow">↗</span></div>
+    <h3>{{ p['name'] }}</h3><p>{{ p['description'] or 'No description yet.' }}</p>
+    <div class="progress"><i style="width: {{ (p['done_count'] / p['task_count'] * 100)|round|int if p['task_count'] else 0 }}%"></i></div>
+    <div class="project-meta"><span>{{ p['done_count'] }}/{{ p['task_count'] }} done</span><span>Owner · {{ p['owner_name'] }}</span></div>
+  </a>
+{% else %}
+  <div class="empty"><div>✦</div><h3>Your first project starts here.</h3><p>Create a workspace and invite your team.</p><button class="primary-btn" onclick="openModal('projectModal')">Create project</button></div>
+{% endfor %}
+</div>
+
+<div class="modal" id="projectModal">
+ <div class="modal-card"><button class="close" onclick="closeModal('projectModal')">×</button><div class="eyebrow">NEW WORKSPACE</div><h2>Create a project</h2>
+ <form method="post" action="{{ url_for('create_project') }}">
+   <label>Project name<input name="name" required placeholder="e.g. Mobile App Launch"></label>
+   <label>Description<textarea name="description" rows="4" placeholder="What are you building?"></textarea></label>
+   <button class="primary-btn full">Create project →</button>
+ </form></div>
+</div>
+{% endblock %}

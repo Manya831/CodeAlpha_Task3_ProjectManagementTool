@@ -1,0 +1,22 @@
+CODEALPHA TASK 3 SUBMISSION GUIDE
+
+Project: Project Management Tool
+Folder: CodeAlpha_Task3_ProjectManagementTool
+
+Quick test:
+1. Run run.bat OR use:
+   python -m venv venv
+   venv\Scripts\activate
+   pip install -r requirements.txt
+   python app.py
+2. Open http://127.0.0.1:5000
+3. Login with:
+   demo@codealpha.local
+   demo123
+4. Open Nova Website.
+5. Drag tasks between To do / In progress / Done.
+6. Add a task, assign it, add a team member and post a comment.
+7. Check Notifications.
+
+Suggested GitHub repository name:
+CodeAlpha_Task3_ProjectManagementTool

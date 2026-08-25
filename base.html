@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}FlowBoard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') if current_user else url_for('index') }}">
+    <span class="brand-mark">✦</span><span>FlowBoard</span>
+  </a>
+  {% if current_user %}
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Workspace</a>
+    <a href="{{ url_for('notifications') }}">Notifications
+      {% if unread_notifications %}<span class="badge">{{ unread_notifications }}</span>{% endif %}
+    </a>
+    <span class="user-pill">{{ current_user['name'] }}</span>
+    <a class="ghost-btn" href="{{ url_for('logout') }}">Log out</a>
+  </nav>
+  {% else %}
+  <nav><a href="{{ url_for('login') }}">Log in</a><a class="primary-btn small" href="{{ url_for('register') }}">Get started</a></nav>
+  {% endif %}
+</header>
+
+<main class="page">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>FlowBoard · CodeAlpha Task 3 · Built with Flask + SQLite</footer>
+</body>
+</html>

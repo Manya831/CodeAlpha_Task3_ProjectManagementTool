@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Notifications — FlowBoard{% endblock %}
+{% block content %}
+<div class="simple-head"><div class="eyebrow">ACTIVITY</div><h1>Notifications</h1><p>Stay close to what your team is doing.</p></div>
+<div class="notification-list">
+{% for n in notifications %}
+ <div class="notification"><span class="notif-icon">✦</span><div><b>{{ n['message'] }}</b><small>{{ n['created_at'] }}</small></div></div>
+{% else %}
+ <div class="empty"><div>✓</div><h3>All caught up.</h3><p>No notifications yet.</p></div>
+{% endfor %}
+</div>
+{% endblock %}
